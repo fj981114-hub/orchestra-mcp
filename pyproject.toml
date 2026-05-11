@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orchestra-mcp"
+version = "0.1.0"
+description = "A creative MCP server that coordinates multiple AI models/tools for multi-modal creative workflows."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+authors = [
+  { name = "orchestra-mcp contributors" },
+]
+
+dependencies = [
+  "fastmcp>=3.2.0",
+]
+
+[project.scripts]
+orchestra-mcp = "orchestra_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orchestra_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/**/*.py", "README.md"]
